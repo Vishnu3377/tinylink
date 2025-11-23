@@ -1,9 +1,39 @@
-Video walkthrough script (2-4 minutes)
-1. Intro (10s): "Hi, I’m [Your Name]. This is my TinyLink submission — Candidate ID Naukri1125."
-2. Architecture (20s): Describe Next.js App Router, Postgres, and why Next.js (server+frontend + easy Vercel deploy).
-3. DB & migrations (20s): show migrations/001_create_links.sql and mention scripts/migrate.js.
-4. API contract (40s): show app/api/links/route.js and app/api/links/[code]/route.js, explain status codes and validation.
-5. Redirect (20s): show app/[code]/route.js, explain 302 and click increment.
-6. UI (30s): navigate dashboard, show create flow, show duplicate code error, open stats page, delete link and show redirect now 404.
-7. Deployment note (20s): mention Vercel and NEXT_PUBLIC_BASE_URL, .env and how to run locally.
-8. Closing (10s): mention ChatGPT help file and invite questions.
+Hi, I’m Vishnu, and this is my TinyLink submission for Aganitha Cognitive Solutions.
+My Candidate ID is Naukri1125.
+
+This project uses the Next.js App Router, which powers both the frontend and backend API routes.
+The database is PostgreSQL, hosted on Neon for cloud availability.
+I chose Next.js because it provides serverless API routes, good rendering performance, and smooth deployment on Vercel.
+
+Here is my migration file: migrations/001_create_links.sql.
+It creates the links table with fields for the short code, target URL, click count, and last clicked timestamp.
+I run migrations using scripts/migrate.js, which uses the DATABASE_URL from the .env file.
+
+These are the backend API routes:
+
+POST /api/links — create a new short link
+
+GET /api/links — list all links
+
+GET /api/links/:code — get link details for the stats page
+
+DELETE /api/links/:code — delete a link
+
+These are implemented in app/api/links/route.js and app/api/links/[code]/route.js.
+I validate URLs, check for duplicate codes, and return proper HTTP status codes such as 201, 400, and 404.
+
+The redirect logic is handled in app/[code]/route.js.
+When a user visits a short code, I look up the link, increment the click counter, and return a 302 redirect.
+If the code doesn’t exist, I return a clean JSON 404 response.
+
+On the dashboard, I can enter a long URL, optionally provide a custom code, and generate a short link.
+The table shows the short code, target URL, total clicks, last clicked timestamp, and delete action.
+I can also open the /code/<shortcode> stats page to view analytics.
+After deleting a link, trying the short URL again correctly returns a 404.
+
+The app is deployed on Vercel and linked to my GitHub repository.
+I configured the DATABASE_URL environment variable to connect to Neon Postgres.
+To run locally, I can use: npm install, npm run migrate, and npm run dev.
+
+That was my TinyLink submission — Candidate ID Naukri1125.
+Thank you for reviewing my work.
