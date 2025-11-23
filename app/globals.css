@@ -1,0 +1,4 @@
+html, body { margin: 0; padding: 0; }
+a { color: #0366d6; text-decoration: none; }
+table th, table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
+input, button, textarea { padding: 8px; font-size: 14px; }

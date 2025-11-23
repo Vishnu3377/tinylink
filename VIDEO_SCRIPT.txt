@@ -1,0 +1,9 @@
+Video walkthrough script (2-4 minutes)
+1. Intro (10s): "Hi, I’m [Your Name]. This is my TinyLink submission — Candidate ID Naukri1125."
+2. Architecture (20s): Describe Next.js App Router, Postgres, and why Next.js (server+frontend + easy Vercel deploy).
+3. DB & migrations (20s): show migrations/001_create_links.sql and mention scripts/migrate.js.
+4. API contract (40s): show app/api/links/route.js and app/api/links/[code]/route.js, explain status codes and validation.
+5. Redirect (20s): show app/[code]/route.js, explain 302 and click increment.
+6. UI (30s): navigate dashboard, show create flow, show duplicate code error, open stats page, delete link and show redirect now 404.
+7. Deployment note (20s): mention Vercel and NEXT_PUBLIC_BASE_URL, .env and how to run locally.
+8. Closing (10s): mention ChatGPT help file and invite questions.
